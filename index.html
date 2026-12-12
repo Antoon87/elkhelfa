@@ -31,7 +31,7 @@
       "description": "برنامج تربوي عملي لتربية الأبناء: محاضرات وورش وبرامج متعددة الجلسات لأولياء الأمور والمدارس والحضانات والمربّين.",
       "areaServed": "EG",
       "telephone": "+201285609419",
-      "sameAs": ["https://www.facebook.com/profile.php?id=61587529509388"],
+      "sameAs": ["https://www.facebook.com/profile.php?id=61587529509388", "https://www.youtube.com/@antoonadel9102"],
       "founder": {"@id": "https://antoon87.github.io/elkhelfa/#antoon"}
     },
     {
@@ -209,6 +209,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--royal)}
 .vframe iframe,.vframe video{width:100%;height:100%;border:0;display:block}
 .vlink{aspect-ratio:16/9;display:grid;place-items:center;text-decoration:none;color:#fff;background:var(--royal);font-weight:800;font-size:18px}
 .vcard h3{font-size:18px;font-weight:700;padding:16px 18px}
+.vmore{margin-top:30px}
+.fbwrap{margin-top:70px;display:grid;grid-template-columns:1fr 500px;gap:40px;align-items:center;background:rgba(255,255,255,.06);border-radius:var(--r);padding:clamp(22px,3vw,40px)}
+.fbwrap h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:10px}
+.fbwrap p{color:#c9cdd8;margin-bottom:22px}
+.fbwrap iframe{width:100%;max-width:500px;height:560px;border:0;border-radius:16px;background:#fff}
+@media (max-width:900px){.fbwrap{grid-template-columns:1fr}}
 /* ===== store ===== */
 .store{padding:110px 0}
 .store h2{color:var(--night)}
@@ -337,6 +343,17 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
     <h2>من المحاضرات</h2>
     <p class="intro">مقتطفات من لقاءات ومحاضرات سابقة.</p>
     <div class="vgrid" id="vgrid"></div>
+    <div class="vmore">
+      <a class="btn btn-sun" id="ytLink" href="#" target="_blank" rel="noopener">كل الفيديوهات على YouTube</a>
+    </div>
+    <div class="fbwrap">
+      <div>
+        <h3>تابع الصفحة على Facebook</h3>
+        <p>أحدث البوستات والفيديوهات من صفحة البرنامج، أولًا بأول.</p>
+        <a class="btn btn-line" id="fbFollow" href="#" target="_blank" rel="noopener">افتح الصفحة</a>
+      </div>
+      <iframe id="fbFeed" title="صفحة الخلفة واللي بيخلفوها على Facebook" loading="lazy" allow="encrypted-media"></iframe>
+    </div>
   </div>
 </section>
 
@@ -409,10 +426,13 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
   // ===== عدّل هنا =====
   const WHATSAPP_NUMBER = "201285609419";
   const FACEBOOK_URL   = "https://www.facebook.com/profile.php?id=61587529509388";
+  const YOUTUBE_URL    = "https://www.youtube.com/@antoonadel9102";
   // ====================
   const wa = "https://wa.me/" + WHATSAPP_NUMBER;
   document.getElementById("yr").textContent = new Date().getFullYear();
-  for (const id of ["fbLink","fbDirect"]) document.getElementById(id).href = FACEBOOK_URL;
+  for (const id of ["fbLink","fbDirect","fbFollow"]) document.getElementById(id).href = FACEBOOK_URL;
+  document.getElementById("ytLink").href = YOUTUBE_URL;
+  document.getElementById("fbFeed").src = "https://www.facebook.com/plugins/page.php?href=" + encodeURIComponent(FACEBOOK_URL) + "&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&locale=ar_AR";
   for (const id of ["waLink","waDirect"]) document.getElementById(id).href = wa;
 
 
@@ -420,6 +440,14 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
   // أضف كل فيديو هنا: { title: "العنوان", url: "اللينك" }
   // يقبل لينكات YouTube و Facebook و Instagram و TikTok، أو ملف داخل فولدر videos مثل "videos/lecture1.mp4"
   const VIDEOS = [
+    { title: "سمات مرحلة الطفولة المتأخرة", url: "https://www.youtube.com/watch?v=cpebz-css50" },
+    { title: "احذر أن تستخدم هذا الأسلوب مع أطفالك", url: "https://www.youtube.com/watch?v=XgTPHmVHKFk" },
+    { title: "ما هو التحرش الجنسي؟", url: "https://www.youtube.com/watch?v=W2TYOJd4yQU" },
+    { title: "أعراض التحرش الجنسي: الخوف والقلق وأعراض أخرى", url: "https://www.youtube.com/watch?v=Unc9uJa8PMc" },
+    { title: "سبونج بوب مش تمام", url: "https://www.youtube.com/watch?v=2Cimz2p60jI" },
+    { title: "مذاكرة ليلة الامتحان", url: "https://www.youtube.com/watch?v=AisVy8Y3YVI" },
+    { title: "الثانوية العامة: حلم أم كابوس؟", url: "https://www.youtube.com/watch?v=zSXbHDFOP0g" },
+    { title: "ما الفرق بين الانتماء والتعصب؟", url: "https://www.youtube.com/watch?v=snRCJhUvZ7w" },
   ];
 
   // ================= المكتبة =================
