@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://antoon87.github.io/elkhelfa/sitemap.xml
