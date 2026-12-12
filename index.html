@@ -213,7 +213,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--royal)}
 .fbwrap{margin-top:70px;display:grid;grid-template-columns:1fr 500px;gap:40px;align-items:center;background:rgba(255,255,255,.06);border-radius:var(--r);padding:clamp(22px,3vw,40px)}
 .fbwrap h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:10px}
 .fbwrap p{color:#c9cdd8;margin-bottom:22px}
-.fbwrap iframe{width:100%;max-width:500px;height:560px;border:0;border-radius:16px;background:#fff}
+.fbwrap iframe{width:100%;max-width:500px;height:130px;border:0;border-radius:16px;background:#fff}
 @media (max-width:900px){.fbwrap{grid-template-columns:1fr}}
 /* ===== store ===== */
 .store{padding:110px 0}
@@ -349,7 +349,7 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
     <div class="fbwrap">
       <div>
         <h3>تابع الصفحة على Facebook</h3>
-        <p>أحدث البوستات والفيديوهات من صفحة البرنامج، أولًا بأول.</p>
+        <p>تابع الصفحة لتصلك أحدث البوستات والفيديوهات أولًا بأول.</p>
         <a class="btn btn-line" id="fbFollow" href="#" target="_blank" rel="noopener">افتح الصفحة</a>
       </div>
       <iframe id="fbFeed" title="صفحة الخلفة واللي بيخلفوها على Facebook" loading="lazy" allow="encrypted-media"></iframe>
@@ -432,7 +432,7 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
   document.getElementById("yr").textContent = new Date().getFullYear();
   for (const id of ["fbLink","fbDirect","fbFollow"]) document.getElementById(id).href = FACEBOOK_URL;
   document.getElementById("ytLink").href = YOUTUBE_URL;
-  document.getElementById("fbFeed").src = "https://www.facebook.com/plugins/page.php?href=" + encodeURIComponent(FACEBOOK_URL) + "&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&locale=ar_AR";
+  document.getElementById("fbFeed").src = "https://www.facebook.com/plugins/page.php?href=" + encodeURIComponent(FACEBOOK_URL) + "&tabs=&width=500&height=130&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false&locale=ar_AR";
   for (const id of ["waLink","waDirect"]) document.getElementById(id).href = wa;
 
 
