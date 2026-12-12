@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="115 5 231 222"><defs><clipPath id="cut"><path d="M0,0H462V300H0Z M0,0 L0,112 L196,76 L230,140 L264,76 L462,112 L462,0Z" clip-rule="evenodd"/></clipPath>
+</defs>
+<g fill="#a8955a">
+<circle cx="189.5" cy="39.5" r="27.5"/><circle cx="271.5" cy="39.5" r="27.5"/>
+<circle cx="230.5" cy="107.5" r="14"/>
+<g clip-path="url(#cut)"><path fill-rule="evenodd" d="M123,122 A107.5,97 0 1,0 338,122 A107.5,97 0 1,0 123,122Z M160,133 A70.5,70.5 0 1,0 301,133 A70.5,70.5 0 1,0 160,133Z"/></g>
+<path d="M179,133 Q230.5,168 282,133 Q230.5,208 179,133Z" stroke="#a8955a" stroke-width="3" stroke-linejoin="round"/>
+</g></svg>
