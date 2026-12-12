@@ -122,7 +122,7 @@ nav a:hover{color:var(--sun)}
 .aud h2{font-size:clamp(32px,4.4vw,56px);color:var(--night);margin-bottom:36px}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
 .tab{font-weight:800;font-size:17px;padding:14px 26px;border-radius:999px;border:2px solid var(--night);background:transparent;color:var(--night);cursor:pointer}
-.tab[aria-selected="true"]{background:var(--night);color:var(--white)}
+.tab[aria-selected="true"],.tab[aria-pressed="true"]{background:var(--night);color:var(--white)}
 .panel{background:var(--white);border-radius:var(--r);padding:clamp(28px,4vw,54px);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
 .panel[hidden]{display:none}
 .panel h3{font-size:clamp(24px,2.6vw,34px);color:var(--royal);margin-bottom:14px}
@@ -197,6 +197,32 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--royal)}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .form-foot small{color:var(--muted);font-size:14px}
 
+
+/* ===== videos ===== */
+.videos{padding:110px 0;background:var(--night);color:#fff}
+.videos h2,.store h2{font-size:clamp(32px,4.4vw,56px)}
+.videos .intro{color:#c9cdd8;margin-top:12px;max-width:56ch}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:44px}
+.vcard{background:rgba(255,255,255,.06);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.vframe{aspect-ratio:16/9;background:#000}
+.vframe.tall{aspect-ratio:9/16;max-height:560px}
+.vframe iframe,.vframe video{width:100%;height:100%;border:0;display:block}
+.vlink{aspect-ratio:16/9;display:grid;place-items:center;text-decoration:none;color:#fff;background:var(--royal);font-weight:800;font-size:18px}
+.vcard h3{font-size:18px;font-weight:700;padding:16px 18px}
+/* ===== store ===== */
+.store{padding:110px 0}
+.store h2{color:var(--night)}
+.store .intro{color:var(--muted);margin-top:12px;max-width:60ch}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 26px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.prod{background:#fff;border:2px solid var(--sky);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px}
+.prod .kind{align-self:flex-start;font-size:14px;font-weight:700;color:var(--night);background:var(--sky);padding:4px 14px;border-radius:999px}
+.prod h3{font-size:22px;color:var(--night)}
+.prod p{color:var(--muted);font-size:16px}
+.prod .acts{margin-top:auto;padding-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.prod .btn{font-size:15px;padding:12px 20px}
+.btn-soft{background:var(--sky);color:var(--night)}
+
 footer{background:var(--night);color:#b9bfce;padding:34px 0;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:var(--white);text-decoration:none;margin-right:20px}
@@ -219,6 +245,8 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
     <nav aria-label="الأقسام"><ul>
       <li><a href="#idea">الفكرة</a></li>
       <li><a href="#formats">الأشكال المتاحة</a></li>
+      <li><a href="#videos" data-sec="videos">فيديوهات</a></li>
+      <li><a href="#store" data-sec="store">المكتبة</a></li>
       <li><a href="#about">من يقدّمه</a></li>
       <li><a href="#book">احجز</a></li>
     </ul></nav>
@@ -303,6 +331,24 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
   </div>
 </section>
 
+
+<section class="videos" id="videos" hidden>
+  <div class="wrap">
+    <h2>من المحاضرات</h2>
+    <p class="intro">مقتطفات من لقاءات ومحاضرات سابقة.</p>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<section class="store" id="store" hidden>
+  <div class="wrap">
+    <h2>المكتبة</h2>
+    <p class="intro">محاضرات مكتوبة واستبيانات تساعدك على فهم نفسك وأبنائك. اطلب ما تحتاجه، ونتّفق على التفاصيل عبر WhatsApp.</p>
+    <div class="filters tabs" id="filters"></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
 <section class="offer">
   <div class="wrap">
     <div><h2>محاضرة تعريفية مجانية</h2>
@@ -368,6 +414,59 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
   document.getElementById("yr").textContent = new Date().getFullYear();
   for (const id of ["fbLink","fbDirect"]) document.getElementById(id).href = FACEBOOK_URL;
   for (const id of ["waLink","waDirect"]) document.getElementById(id).href = wa;
+
+
+  // ================= الفيديوهات =================
+  // أضف كل فيديو هنا: { title: "العنوان", url: "اللينك" }
+  // يقبل لينكات YouTube و Facebook و Instagram و TikTok، أو ملف داخل فولدر videos مثل "videos/lecture1.mp4"
+  const VIDEOS = [
+  ];
+
+  // ================= المكتبة =================
+  // kind: "محاضرة مكتوبة" أو "استبيان"
+  // online: لينك الاستبيان لو بيتحل أونلاين (اختياري)
+  const PRODUCTS = [
+  ];
+
+  function videoEmbed(url){
+    let m;
+    if((m=url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)))
+      return `<div class="vframe${/shorts/.test(url)?' tall':''}"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" loading="lazy" allowfullscreen title="فيديو"></iframe></div>`;
+    if(/facebook\.com|fb\.watch/.test(url))
+      return `<div class="vframe"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false" loading="lazy" allowfullscreen title="فيديو"></iframe></div>`;
+    if((m=url.match(/tiktok\.com\/.*video\/(\d+)/)))
+      return `<div class="vframe tall"><iframe src="https://www.tiktok.com/embed/v2/${m[1]}" loading="lazy" allowfullscreen title="فيديو"></iframe></div>`;
+    if((m=url.match(/instagram\.com\/(?:reel|p)\/([\w-]+)/)))
+      return `<div class="vframe tall"><iframe src="https://www.instagram.com/p/${m[1]}/embed" loading="lazy" title="فيديو"></iframe></div>`;
+    if(/\.(mp4|webm|mov)$/i.test(url))
+      return `<div class="vframe"><video src="${url}" controls preload="metadata"></video></div>`;
+    return `<a class="vlink" href="${url}" target="_blank" rel="noopener">شاهد الفيديو</a>`;
+  }
+  const esc = t => String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function showSection(id,on){
+    document.getElementById(id).hidden=!on;
+    document.querySelectorAll(`[data-sec="${id}"]`).forEach(a=>a.parentElement.hidden=!on);
+  }
+  showSection("videos",VIDEOS.length>0);
+  document.getElementById("vgrid").innerHTML = VIDEOS.map(v=>`<article class="vcard">${videoEmbed(v.url)}<h3>${esc(v.title)}</h3></article>`).join("");
+
+  showSection("store",PRODUCTS.length>0);
+  function renderProducts(kind){
+    document.getElementById("pgrid").innerHTML = PRODUCTS.filter(p=>!kind||p.kind===kind).map(p=>{
+      const msg = encodeURIComponent(`أريد طلب: ${p.title} (${p.kind}) - من موقع الخلفة واللي بيخلفوها`);
+      return `<article class="prod"><span class="kind">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+        <div class="acts"><a class="btn btn-sun" href="${wa}?text=${msg}" target="_blank" rel="noopener">اطلب عبر WhatsApp</a>
+        ${p.online?`<a class="btn btn-soft" href="${esc(p.online)}" target="_blank" rel="noopener">حلّ الاستبيان أونلاين</a>`:""}</div></article>`;
+    }).join("");
+  }
+  const kinds=[...new Set(PRODUCTS.map(p=>p.kind))];
+  if(kinds.length>1){
+    const f=document.getElementById("filters");
+    f.innerHTML=["الكل",...kinds].map((k,i)=>`<button class="tab" aria-pressed="${i===0}" data-k="${i?esc(k):""}">${esc(k)}</button>`).join("");
+    f.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+      f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderProducts(b.dataset.k);});
+  }
+  renderProducts("");
 
   // التبويبات
   const tabs=[...document.querySelectorAll('[role=tab]')];
