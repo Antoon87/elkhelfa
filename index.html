@@ -220,7 +220,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--royal)}
 .store h2{color:var(--night)}
 .store .intro{color:var(--muted);margin-top:12px;max-width:60ch}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 26px}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;align-items:start}
 .prod{background:#fff;border:2px solid var(--sky);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px}
 .prod .kind{align-self:flex-start;font-size:14px;font-weight:700;color:var(--night);background:var(--sky);padding:4px 14px;border-radius:999px}
 .prod h3{font-size:22px;color:var(--night)}
@@ -228,6 +228,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--royal)}
 .prod .acts{margin-top:auto;padding-top:12px;display:flex;gap:10px;flex-wrap:wrap}
 .prod .btn{font-size:15px;padding:12px 20px}
 .btn-soft{background:var(--sky);color:var(--night)}
+.prod details{background:#faf7f0;border-radius:14px;padding:10px 14px}
+.prod summary{cursor:pointer;font-weight:700;color:var(--night);font-size:15px}
+.prod details ul{margin:10px 0 2px;padding-right:18px;display:grid;gap:6px;font-size:15px;color:var(--muted)}
 
 footer{background:var(--night);color:#b9bfce;padding:34px 0;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -360,7 +363,7 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
 <section class="store" id="store" hidden>
   <div class="wrap">
     <h2>المكتبة</h2>
-    <p class="intro">محاضرات مكتوبة واستبيانات تساعدك على فهم نفسك وأبنائك. اطلب ما تحتاجه، ونتّفق على التفاصيل عبر WhatsApp.</p>
+    <p class="intro">محاضرات مكتوبة وورش عمل تساعدك على فهم نفسك وأبنائك. اقرأ الملخص مجانًا، واطلب النسخة الكاملة عبر WhatsApp.</p>
     <div class="filters tabs" id="filters"></div>
     <div class="pgrid" id="pgrid"></div>
   </div>
@@ -454,6 +457,30 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
   // kind: "محاضرة مكتوبة" أو "استبيان"
   // online: لينك الاستبيان لو بيتحل أونلاين (اختياري)
   const PRODUCTS = [
+    { title: "الأم ليست آلة", kind: "محاضرة مكتوبة", for: "للأمهات",
+      desc: "لقاء عن إنهاك الأمهات: لماذا ينفد صبر الأم، وكيف ينعكس ذلك على الأبناء، وكيف تستعيد طاقتها دون شعور بالذنب.",
+      summary: ["علامات «البطارية الفارغة»: العصبية السريعة، والبكاء دون سبب، والنوم الذي لا يريح.",
+                "الأبناء مرآة أمهم: التوتر ينتقل إليهم قبل الكلام، والطفل يحتاج «أمًّا جيدة بما يكفي» لا أمًّا كاملة (وينيكوت).",
+                "أربعة مصادر لإعادة الشحن: الروح، والجسد، والناس، وما تحبينه، مع التحذير من «الشواحن المزيفة».",
+                "خطوة عملية للأسبوع: ربع ساعة لكِ كل يوم."] },
+    { title: "مين قالك إنك كده؟", kind: "محاضرة مكتوبة", for: "للشباب والخريجين",
+      desc: "كيف تتكوّن صورتنا عن أنفسنا، ولماذا تكون مشوّهة أحيانًا، وأدوات عملية لتصحيحها.",
+      summary: ["صورتي عن نفسي ناقصة بطبيعتها: نافذة جوهاري، والفجوة بين الذات الحقيقية والمثالية عند كارل روجرز.",
+                "أربع مرايا مشروخة تشكّل الصورة: نظرة الناس، والحب المشروط، والمعتقدات القديمة، والمقارنة.",
+                "تمرين «حقيقة أم تفسير؟» للتمييز بين ما حدث وما نقوله عن أنفسنا.",
+                "أدوات للتغيير: التعاطف مع الذات، ومحاكمة الفكرة، وعقلية النمو، وبناء الثقة بالنجاحات الصغيرة."] },
+    { title: "إكرام الأب والأم", kind: "ورشة عمل", for: "للمربّين والشباب",
+      desc: "ورشة تفاعلية عن معنى احترام الوالدين، والفرق بين الإكرام والطاعة العمياء وقبول الأذى.",
+      summary: ["«محكمة الأسباب»: لماذا نحترم آباءنا فعلًا؟ ولماذا لا تصلح بعض الأسباب أساسًا؟",
+                "الإكرام يعني أن تعطي للشخص وزنًا في حياتك، لا أن توافقه في كل شيء.",
+                "بين الذوبان في الأهل والقطع العاطفي معهم (موراي بوين) يوجد طريق ثالث.",
+                "يمكنك أن تضع حدودًا لأبيك، دون أن تنزع عنه كرامته."] },
+    { title: "البداية الجديدة: سيزيف أم بطرس؟", kind: "محاضرة مكتوبة", for: "للشباب",
+      desc: "لماذا تفشل أغلب البدايات الجديدة؟ محاضرة تبني فكرة التغيير خطوة بخطوة عبر معضلات فلسفية من الحياة اليومية.",
+      summary: ["البداية ليست هي التغيير، والتغيير بناء لا لحظة.",
+                "سفينة ثيسيوس: كيف أنمو دون أن أفقد نفسي؟",
+                "الماضي: أرميه، أم أخبّئه، أم أشفيه؟",
+                "الإرادة أم العادة؟ والناس من حولي: هل يدعمون نموّي أم يعطّلونه؟"] },
   ];
 
   function videoEmbed(url){
@@ -481,9 +508,10 @@ footer a{color:var(--white);text-decoration:none;margin-right:20px}
   showSection("store",PRODUCTS.length>0);
   function renderProducts(kind){
     document.getElementById("pgrid").innerHTML = PRODUCTS.filter(p=>!kind||p.kind===kind).map(p=>{
-      const msg = encodeURIComponent(`أريد طلب: ${p.title} (${p.kind}) - من موقع الخلفة واللي بيخلفوها`);
-      return `<article class="prod"><span class="kind">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
-        <div class="acts"><a class="btn btn-sun" href="${wa}?text=${msg}" target="_blank" rel="noopener">اطلب عبر WhatsApp</a>
+      const msg = encodeURIComponent(`أريد الحصول على النسخة الكاملة: ${p.title} (${p.kind}) - من موقع الخلفة واللي بيخلفوها`);
+      return `<article class="prod"><span class="kind">${esc(p.kind)}${p.for?" · "+esc(p.for):""}</span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+        ${p.summary?`<details><summary>اقرأ الملخص مجانًا</summary><ul>${p.summary.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}
+        <div class="acts"><a class="btn btn-sun" href="${wa}?text=${msg}" target="_blank" rel="noopener">اطلب النسخة الكاملة</a>
         ${p.online?`<a class="btn btn-soft" href="${esc(p.online)}" target="_blank" rel="noopener">حلّ الاستبيان أونلاين</a>`:""}</div></article>`;
     }).join("");
   }
